@@ -1,21 +1,16 @@
-"""Write the noodle packet's one-line Yelp review to the entry file."""
-
+# Sink-side seating, five stars: the wedding suit says the rest.
+import os
 from pathlib import Path
 
-LINE = (
-    "2 stars. I was the emergency packet, saved for an earthquake. "
-    "At 2:09 he declared one over a cover letter due at nine: 40 words. "
-    "I'm gone. Still 40. Nothing was saved."
-)
+LINE = "★★★★★ He ate me over the sink at 2:14 a.m. in his wedding suit, her ring on his pinky. Would return."
 
 
 def main() -> None:
-    # Gate: one line, 1-199 characters. Fail loudly rather than ship a dud.
-    assert "\n" not in LINE and 1 <= len(LINE) <= 199
-    output_dir = Path("/output")
-    if not output_dir.is_dir():
-        output_dir = Path.cwd()
-    (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    entry = out_dir / "entry.txt"
+    entry.write_text(LINE + "\n", encoding="utf-8")
+    entry.chmod(0o644)
 
 
 if __name__ == "__main__":
